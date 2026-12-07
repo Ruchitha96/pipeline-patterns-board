@@ -1,0 +1,40 @@
+{
+  "generated": "2026-12-07T02:10:16Z",
+  "groups": [
+    {
+      "id": "aws",
+      "name": "AWS (seed from re:Invent 2026 coverage)",
+      "status": "seed",
+      "items": [
+        {"title": "Aurora PostgreSQL integration with S3 Tables (preview)", "url": "https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced", "date": null},
+        {"title": "S3 Tables PutRows API", "url": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/", "date": null},
+        {"title": "Athena powered by DuckDB (public preview)", "url": "https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced", "date": null},
+        {"title": "AWS Context (GA)", "url": "https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced", "date": null}
+      ]
+    },
+    {
+      "id": "bigquery",
+      "name": "BigQuery (seed from Next '26 coverage)",
+      "status": "seed",
+      "items": [
+        {"title": "Cross-engine Iceberg support in BigQuery", "url": "https://www.infoq.com/news/2026/05/google-cross-engine-iceberg/", "date": null},
+        {"title": "Knowledge Catalog and Data Engineering Agent", "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-in-the-agentic-data-cloud", "date": null}
+      ]
+    },
+    {
+      "id": "pubsub",
+      "name": "Pub/Sub (seed from Next '26 coverage)",
+      "status": "seed",
+      "items": [
+        {"title": "Pub/Sub AI Inference SMT (GA)", "url": "https://cloud.google.com/blog/products/data-analytics/streaming-ai-news-from-next26", "date": null}
+      ]
+    },
+    {"id": "dataflow", "name": "Dataflow release notes", "status": "pending", "items": []},
+    {"id": "iceberg", "name": "Apache Iceberg releases", "status": "pending", "items": []},
+    {"id": "flink", "name": "Apache Flink releases", "status": "pending", "items": []},
+    {"id": "kafka", "name": "Apache Kafka tags", "status": "pending", "items": []},
+    {"id": "airflow", "name": "Apache Airflow releases", "status": "pending", "items": []},
+    {"id": "spark", "name": "Apache Spark releases", "status": "pending", "items": []},
+    {"id": "dbt", "name": "dbt Core releases", "status": "pending", "items": []}
+  ]
+}

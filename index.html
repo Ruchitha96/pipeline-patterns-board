@@ -1,0 +1,533 @@
+<title>Pipeline Patterns Live</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: header + need picker, filterable grid of animated pipeline cards (each with a typical tool stack), then a clickable stack map linking patterns to layers, then 2026 trends and sources. */
+:root{
+  --bg:#F1F4F9; --surface:#FFFFFF; --ink:#111A2C; --mute:#586377; --line:#D3D9E4;
+  --c-batch:#B86E00; --c-stream:#0B8F68; --c-arch:#4361D8;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1220; --surface:#141C2F; --ink:#E7ECF6; --mute:#98A3BB; --line:#26304A;
+  --c-batch:#F0B54A; --c-stream:#3DD6A0; --c-arch:#8CA6FF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1220; --surface:#141C2F; --ink:#E7ECF6; --mute:#98A3BB; --line:#26304A;
+  --c-batch:#F0B54A; --c-stream:#3DD6A0; --c-arch:#8CA6FF; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.6rem);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-family:var(--display);margin:0;text-wrap:balance}
+a{color:var(--c-arch)}
+.sub{color:var(--mute);margin:10px 0 0;font-size:1.05rem;max-width:62ch}
+.sub b{color:var(--ink);font-weight:600}
+.stream-line{height:3px;margin:18px 0 22px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--c-stream) 0 14px,transparent 14px 30px);background-size:30px 3px;animation:slide 1.2s linear infinite;opacity:.8}
+@keyframes slide{to{background-position:30px 0}}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.88rem;display:inline-flex;gap:8px;align-items:center;text-align:left}
+.chip:hover{border-color:var(--mute)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--mute));flex:none}
+.ctrl{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+.ctrl button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:.8rem}
+.ctrl button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+:focus-visible{outline:2px solid var(--c-arch);outline-offset:2px}
+.need{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:22px}
+.need h2{font-size:1.15rem;margin-bottom:4px}
+.need p{margin:0 0 12px;color:var(--mute);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;scroll-margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-width:0;transition:opacity .25s,border-color .25s,transform .25s;cursor:pointer;text-align:left}
+.card[data-kind="batch"]{--c:var(--c-batch)}
+.card[data-kind="stream"]{--c:var(--c-stream)}
+.card[data-kind="arch"]{--c:var(--c-arch)}
+.card.dim{opacity:.3}
+.card.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c);transform:translateY(-2px)}
+.card.wide{grid-column:1/-1}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--c) 14%,var(--surface));border-radius:13px 13px 0 0}
+.head h3{font-family:var(--display);font-size:1.2rem;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.new{font-family:var(--mono);font-size:.6rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;background:var(--c);color:var(--surface);border-radius:4px;padding:1px 6px}
+.kind{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--c);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--c);animation:blink 1.4s ease-in-out infinite}
+.card.idle .pulse{animation:none;opacity:.35}
+@keyframes blink{50%{opacity:.25;transform:scale(.7)}}
+.flow{display:flex;flex-direction:column;align-items:stretch;padding:16px 14px;gap:0;flex:1}
+.row{display:flex;gap:8px;justify-content:center}
+.node{flex:0 1 auto;min-width:0;border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.84rem;font-weight:500;text-align:center;background:var(--surface);position:relative;transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
+.row:not(.par) .node{width:min(100%,190px);margin:0 auto}
+.row.par .node{flex:1 1 0}
+.row.on .node{background:color-mix(in srgb,var(--c) 22%,var(--surface));border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent);transform:scale(1.04)}
+.row.done .node{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.tag{display:block;font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--c);margin-top:1px}
+.conn{display:block;width:2px;height:18px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--mute) 0 4px,transparent 4px 8px);background-size:2px 8px;animation:down .7s linear infinite;opacity:.55;transition:opacity .2s}
+.conn.hot{opacity:1;background-image:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 8px)}
+@keyframes down{to{background-position:0 8px}}
+.foot{padding:12px 14px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:.84rem}
+.foot b,.lname,.uses{display:block;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:500}
+.foot .watch{color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.tool{font-family:var(--mono);font-size:.7rem;border:1px solid var(--line);border-radius:5px;padding:1px 7px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.card.wide .flow{flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.card.wide .row .node{width:auto}
+.card.wide .conn{width:22px;height:2px;margin:0;background:repeating-linear-gradient(90deg,var(--mute) 0 4px,transparent 4px 8px);background-size:8px 2px;animation:right .7s linear infinite}
+.card.wide .conn.hot{background-image:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 8px)}
+@keyframes right{to{background-position:8px 0}}
+@media (max-width:600px){
+  .card.wide .flow{flex-direction:column}
+  .card.wide .conn{width:2px;height:18px;background:repeating-linear-gradient(180deg,var(--mute) 0 4px,transparent 4px 8px);background-size:2px 8px;animation:down .7s linear infinite}
+  .card.wide .conn.hot{background-image:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 8px)}
+}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+section.block{margin-top:44px}
+section.block>h2{font-size:clamp(1.4rem,3.4vw,2rem);letter-spacing:-.01em}
+section.block>p{color:var(--mute);margin:6px 0 16px;max-width:66ch}
+.stack{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:190px 1fr auto;gap:6px 16px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 14px;transition:opacity .25s,border-color .25s}
+.layer .lname{color:var(--ink);font-size:.76rem}
+.layer .tools{margin:0}
+.layer.used,.layer[aria-pressed="true"]{border-left-color:var(--c-arch);border-color:var(--c-arch)}
+.layer.dim{opacity:.3}
+@media (max-width:700px){.layer{grid-template-columns:1fr}}
+.trends{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.trend{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.trend h3{font-family:var(--display);font-size:1.05rem;margin:0 0 6px}
+.trend p{margin:0;font-size:.88rem;color:var(--mute)}
+.src{margin-top:26px;font-size:.82rem;color:var(--mute);max-width:78ch}
+.src ul{margin:6px 0 0;padding-left:18px}
+.seg{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:.8rem}
+.seg button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:500}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.item h3{font-family:var(--display);font-size:1.05rem;margin:0}
+.item p{margin:0;font-size:.88rem;color:var(--mute)}
+.st{display:inline-block;font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--c-batch);color:var(--c-batch);border-radius:4px;padding:1px 6px;justify-self:start}
+.st.ga{border-color:var(--c-stream);color:var(--c-stream)}
+.plinks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.plink{font-family:var(--mono);font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--bg)}
+.plink:hover{border-color:var(--c-arch);color:var(--c-arch)}
+.card[data-id="self"]{cursor:default}
+.stamp{font-family:var(--mono);font-size:.78rem;white-space:nowrap}
+.stamp.old{color:var(--c-batch)}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.84rem}
+.rl a{color:var(--ink);text-decoration:none}
+.rl a:hover{text-decoration:underline;color:var(--c-arch)}
+.rl time{display:block;font-family:var(--mono);font-size:.68rem;color:var(--mute)}
+.st.bad{border-color:var(--mute);color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.stream-line,.conn,.pulse{animation:none}.card,.node,.layer{transition:none}}
+</style>
+
+<div class="wrap">
+  <h1>Pipeline Patterns, Live</h1>
+  <p class="sub">Start with the business need. <b>Then pick the pipeline.</b> Watch each one move data, see the tools teams use for it today, and check which layers of the stack it touches.</p>
+  <div class="stream-line" aria-hidden="true"></div>
+
+  <section class="need" aria-labelledby="needh">
+    <h2 id="needh">What does the business need?</h2>
+    <p>Pick one and the matching pipeline lights up. Pick it again to clear.</p>
+    <div class="chips" id="needs"></div>
+  </section>
+
+  <div class="bar">
+    <div class="chips" id="filters" role="group" aria-label="Filter patterns"></div>
+    <div class="seg" role="group" aria-label="Tool names">
+      <span>tools</span>
+      <button data-lens="generic" aria-pressed="true">Generic</button>
+      <button data-lens="aws" aria-pressed="false">AWS</button>
+      <button data-lens="gcp" aria-pressed="false">GCP</button>
+    </div>
+    <div class="ctrl" role="group" aria-label="Playback">
+      <button id="play" aria-pressed="false">Pause</button>
+      <span>speed</span>
+      <button data-sp="0.5" aria-pressed="false">0.5×</button>
+      <button data-sp="1" aria-pressed="true">1×</button>
+      <button data-sp="2" aria-pressed="false">2×</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="legend">
+    <span><i class="dot" style="--c:var(--c-batch)"></i>Batch: runs on a schedule</span>
+    <span><i class="dot" style="--c:var(--c-stream)"></i>Stream: moves in real time</span>
+    <span><i class="dot" style="--c:var(--c-arch)"></i>Architecture: how the whole platform is organized</span>
+  </div>
+
+  <section class="block" aria-labelledby="stackh">
+    <h2 id="stackh">The stack map</h2>
+    <p>Every pattern is built from the same layers. Select a pattern above to see the layers it uses, or select a layer to see which patterns depend on it.</p>
+    <div class="stack" id="stack"></div>
+  </section>
+
+  <section class="block" aria-labelledby="trendh">
+    <h2 id="trendh">What is shifting in 2026</h2>
+    <p>The patterns marked new on the cards come from these four moves.</p>
+    <div class="trends">
+      <div class="trend"><h3>Open table formats</h3><p>Apache Iceberg keeps showing up as the common format, so one copy of the data can serve several engines and lock-in drops.</p></div>
+      <div class="trend"><h3>Metadata as the control plane</h3><p>Governance, discovery and access are being pulled out of storage and compute into a shared catalog layer with lineage.</p></div>
+      <div class="trend"><h3>Streaming meets AI</h3><p>Kafka and Flink are being used to run models on live streams, and to build services directly on stream processing.</p></div>
+      <div class="trend"><h3>Engineers supervise agents</h3><p>The work is moving from writing every query toward reviewing and validating AI-generated pipeline code.</p></div>
+    </div>
+    <div class="src">
+      Tool names are representative examples, not a recommendation. The AI and vector tools come from general practice rather than these articles.
+      <ul>
+        <li><a href="https://thenewstack.io/from-etl-to-autonomy-data-engineering-in-2026/" target="_blank" rel="noopener">The New Stack: From ETL to autonomy, data engineering in 2026</a></li>
+        <li><a href="https://bigdataboutique.com/blog/modern-data-platform-2026" target="_blank" rel="noopener">BigData Boutique: Modern data platform 2026</a></li>
+        <li><a href="https://discover.confluent.io/586668/items/3-data-engineering-trends-riding-kafka-flink-and-iceberg" target="_blank" rel="noopener">Confluent: 3 data engineering trends riding Kafka, Flink and Iceberg</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="awsnews" hidden aria-labelledby="awsh">
+    <h2 id="awsh">New on AWS, December 2026</h2>
+    <p>What was announced around re:Invent that changes how these patterns get built on AWS. Statuses are as the sources state them. Speed and cost figures are AWS's own claims, not independent benchmarks. Select a pattern to jump to it.</p>
+    <div class="news">
+      <div class="item"><span class="st">Preview</span><h3>Aurora PostgreSQL to S3 Tables</h3><p>Continuous managed replication of chosen tables into Iceberg in S3 Tables, with lag measured in minutes.</p><div class="plinks"><button class="plink" data-id="mrep">Managed Replication</button><button class="plink" data-id="cdc">CDC</button></div></div>
+      <div class="item"><span class="st">Announced</span><h3>S3 Tables PutRows API</h3><p>Streams rows straight into Iceberg tables without separate ingestion infrastructure. AWS claims up to 80% lower ingestion cost.</p><div class="plinks"><button class="plink" data-id="slh">Streaming Lakehouse</button><button class="plink" data-id="streaming">Streaming</button></div></div>
+      <div class="item"><span class="st">Public preview</span><h3>Athena powered by DuckDB</h3><p>Athena running on the DuckDB engine. AWS says up to 2× faster and up to 50% cheaper than engine version 3 on large datasets.</p><div class="plinks"><button class="plink" data-id="lakehouse">Lakehouse</button><button class="plink" data-id="elt">ELT</button></div></div>
+      <div class="item"><span class="st">Announced</span><h3>AWS System Tables</h3><p>Read-only Iceberg tables in S3 Tables, in your own account, holding metadata and usage data from 20 services.</p><div class="plinks"><button class="plink" data-id="catalog">Governed Catalog</button></div></div>
+      <div class="item"><span class="st ga">GA</span><h3>AWS Context</h3><p>A graph of how company data connects and what it means. Agents query it through APIs and MCP and inherit IAM permissions.</p><div class="plinks"><button class="plink" data-id="catalog">Governed Catalog</button><button class="plink" data-id="agent">Agent-assisted</button><button class="plink" data-id="rag">RAG</button></div></div>
+      <div class="item"><span class="st">In development</span><h3>AWS Data Grants</h3><p>Access policies stored with the data itself. Not shipping yet.</p><div class="plinks"><button class="plink" data-id="mesh">Data Mesh</button><button class="plink" data-id="catalog">Governed Catalog</button></div></div>
+      <div class="item"><span class="st">Preview</span><h3>IAM for agents and Credential Broker</h3><p>Verifiable identities for agents, plus credential management for agents that call outside services. Credential Broker is in public preview.</p><div class="plinks"><button class="plink" data-id="agent">Agent-assisted</button></div></div>
+    </div>
+
+    <h2 style="font-size:1.2rem;margin-top:30px">AWS's own Iceberg reference shapes</h2>
+    <div class="news" style="margin-top:12px">
+      <div class="item"><h3>Nightly batch</h3><p>Incremental nightly batches merged into Iceberg tables, cataloged in the Glue Data Catalog and processed with Spark. Files target 128 MB, partitioned by day and sorted by timestamp.</p><div class="plinks"><button class="plink" data-id="batch">Batch</button><button class="plink" data-id="lakehouse">Lakehouse</button></div></div>
+      <div class="item"><h3>Batch plus near real-time</h3><p>Iceberg tables on S3 with Glue as the catalog, queried with Athena and governed with Lake Formation, including cross-account shares.</p><div class="plinks"><button class="plink" data-id="slh">Streaming Lakehouse</button><button class="plink" data-id="catalog">Governed Catalog</button></div></div>
+    </div>
+
+    <div class="src">
+      Long-standing services such as DMS, MSK, Kinesis and Glue are listed from general knowledge. Only the items above come from the sources.
+      <ul>
+        <li><a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced" target="_blank" rel="noopener">AWS Builder Center: re:Invent 2026 Data and AI keynote</a></li>
+        <li><a href="https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/" target="_blank" rel="noopener">InfoQ: AWS re:Invent 2026 highlights</a></li>
+        <li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/reference-architectures.html" target="_blank" rel="noopener">AWS Prescriptive Guidance: Reference architectures for Apache Iceberg</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="gcpnews" hidden aria-labelledby="gcph">
+    <h2 id="gcph">New on Google Cloud, 2026</h2>
+    <p>Announcements from Next '26 and after that change how these patterns get built on Google Cloud. Statuses are as the sources state them. Select a pattern to jump to it.</p>
+    <div class="news">
+      <div class="item"><span class="st">Core GA, catalog preview</span><h3>BigQuery cross-engine Iceberg</h3><p>Managed Iceberg tables in BigQuery are generally available. The serverless Iceberg REST catalog is in preview. Teams can query the same tables from BigQuery, Spark, Flink and Trino without copying data.</p><div class="plinks"><button class="plink" data-id="slh">Streaming Lakehouse</button><button class="plink" data-id="lakehouse">Lakehouse</button><button class="plink" data-id="fedlh">Federated Lakehouse</button></div></div>
+      <div class="item"><span class="st">Preview</span><h3>Bi-directional lakehouse federation</h3><p>Engines can read directly from Databricks Unity Catalog, Snowflake Polaris and AWS Glue Data Catalog on Amazon S3. Cross-Cloud Interconnect with an Iceberg REST catalog is described as avoiding egress fees.</p><div class="plinks"><button class="plink" data-id="fedlh">Federated Lakehouse</button><button class="plink" data-id="catalog">Governed Catalog</button></div></div>
+      <div class="item"><span class="st">Preview</span><h3>BigQuery continuous queries, stateful</h3><p>Adds JOINs across streams, tumbling window aggregations and AI.GENERATE_TEXT calls, writing results to BigQuery or out to Bigtable, Spanner or Pub/Sub.</p><div class="plinks"><button class="plink" data-id="streaming">Streaming</button><button class="plink" data-id="rtai">Real-time AI</button></div></div>
+      <div class="item"><span class="st ga">GA</span><h3>Pub/Sub AI Inference SMT</h3><p>Runs model inference on streaming messages and appends the result before forwarding them.</p><div class="plinks"><button class="plink" data-id="rtai">Real-time AI</button><button class="plink" data-id="streaming">Streaming</button></div></div>
+      <div class="item"><span class="st">Preview</span><h3>Knowledge Catalog</h3><p>Evolved from Dataplex Universal Catalog. A governance layer for metadata, lineage and access controls across systems.</p><div class="plinks"><button class="plink" data-id="catalog">Governed Catalog</button><button class="plink" data-id="mesh">Data Mesh</button></div></div>
+      <div class="item"><span class="st ga">GA</span><h3>Data Engineering Agent</h3><p>Builds pipeline transformations and enforces governance rules.</p><div class="plinks"><button class="plink" data-id="agent">Agent-assisted</button></div></div>
+      <div class="item"><span class="st ga">GA</span><h3>Managed MCP for streaming services</h3><p>Managed endpoints let agents work with Pub/Sub, Managed Service for Apache Kafka, Bigtable and BigQuery.</p><div class="plinks"><button class="plink" data-id="agent">Agent-assisted</button></div></div>
+      <div class="item"><span class="st bad">Status not stated</span><h3>Dataflow unified embeddings sinks</h3><p>Generates embeddings inside the stream and writes them to Spanner and AlloyDB.</p><div class="plinks"><button class="plink" data-id="rag">RAG</button><button class="plink" data-id="rtai">Real-time AI</button></div></div>
+    </div>
+    <div class="src">
+      Long-standing services such as Pub/Sub, Dataflow, Dataproc, Datastream and Cloud Composer are listed from general knowledge. Only the items above come from the sources.
+      <ul>
+        <li><a href="https://cloud.google.com/blog/products/data-analytics/whats-new-in-the-agentic-data-cloud" target="_blank" rel="noopener">Google Cloud blog: What's new in the agentic data cloud</a></li>
+        <li><a href="https://cloud.google.com/blog/products/data-analytics/streaming-ai-news-from-next26" target="_blank" rel="noopener">Google Cloud blog: Streaming AI news from Next '26</a></li>
+        <li><a href="https://www.infoq.com/news/2026/05/google-cross-engine-iceberg/" target="_blank" rel="noopener">InfoQ: Cross-engine Iceberg support in BigQuery</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="radar" aria-labelledby="radarh">
+    <h2 id="radarh">Daily radar</h2>
+    <p>Release notes and announcements collected by a scheduled job, grouped by source. <span class="stamp" id="stamp">Loading…</span></p>
+    <div class="news" id="radarGrid"></div>
+    <h2 style="font-size:1.2rem;margin-top:30px">How this board stays current</h2>
+    <p style="margin-top:6px">It is itself a batch pipeline.</p>
+    <div class="grid" id="selfhost"></div>
+  </section>
+</div>
+
+<script>
+const L=[
+ {id:'ingest',name:'Ingestion + CDC',tools:['Debezium','Kafka Connect','Airbyte','Fivetran','Estuary']},
+ {id:'stream',name:'Event streaming',tools:['Kafka','Redpanda','Confluent Cloud','Pub/Sub','Kinesis']},
+ {id:'store',name:'Storage + table format',tools:['Iceberg','Delta Lake','Hudi','Snowflake','BigQuery','Databricks']},
+ {id:'compute',name:'Compute + transform',tools:['Spark','Flink','dbt','SQLMesh']},
+ {id:'serve',name:'Serving + query',tools:['ClickHouse','Trino','DuckDB','Druid']},
+ {id:'orch',name:'Orchestration',tools:['Airflow','Dagster','Prefect','Cloud Composer','MWAA']},
+ {id:'gov',name:'Governance + catalog',tools:['Unity Catalog','Polaris','DataHub','OpenMetadata','Atlan']},
+ {id:'obs',name:'Quality + lineage',tools:['OpenLineage','Great Expectations','Elementary','Monte Carlo']},
+ {id:'ai',name:'AI + vector',tools:['pgvector','Qdrant','OpenSearch','Model servers']}
+];
+const P=[
+ {id:'batch',name:'Batch',kind:'batch',need:'Monthly reports and historical trends',
+  rows:['Data sources','Collect + store','Scheduled job','Load warehouse','Reports'],
+  use:'Monthly reports, historical trends',watch:'Data is only as fresh as the last run.',
+  stack:['Airflow','Spark','BigQuery','Snowflake'],layers:['ingest','store','compute','orch']},
+ {id:'streaming',name:'Streaming',kind:'stream',need:'Catch fraud or problems as they happen',
+  rows:['Live events','Event stream','Stream processor',['Dashboard','Alerts']],
+  use:'Fraud detection, live monitoring',watch:'Needs always-on infrastructure and careful handling of late events.',
+  stack:['Kafka','Flink','ClickHouse'],layers:['stream','compute','serve']},
+ {id:'lambda',name:'Lambda',kind:'stream',need:'Real-time speed and accurate history together',
+  rows:[['History','Live'],['Batch layer','Speed layer'],'Serving layer','Insights'],
+  use:'Real-time speed + accurate history',watch:'Two code paths that must be kept in sync.',
+  stack:['Kafka','Spark','Druid'],layers:['stream','store','compute','serve']},
+ {id:'kappa',name:'Kappa',kind:'stream',need:'Event-driven apps with one simple real-time path',
+  rows:['Event sources','Event log','Stream processor','Real-time view'],
+  use:'Event-driven apps, simpler real-time',watch:'To reprocess, you replay the log, so retention matters.',
+  stack:['Kafka','Redpanda','Flink'],layers:['stream','compute','serve']},
+ {id:'cdc',name:'CDC',kind:'stream',fresh:true,need:'Keep analytics in sync with our live database',
+  rows:['Source database','Transaction log','CDC connector','Event log',['Lakehouse','Warehouse']],
+  use:'Fresh analytics from operational databases without heavy queries',watch:'Upstream schema changes can break consumers. Plan the first full snapshot.',
+  stack:['Debezium','Kafka Connect','Estuary','Fivetran'],layers:['ingest','stream','store']},
+ {id:'etl',name:'ETL',kind:'batch',need:'Compliance and fixed business rules',
+  rows:['Extract',{t:'Transform',tag:'before load'},'Validate','Load warehouse','Reports'],
+  use:'Compliance, fixed business rules',watch:'Rule changes mean reworking the transform step.',
+  stack:['Spark','Airflow','Redshift'],layers:['ingest','compute','store','orch']},
+ {id:'elt',name:'ELT',kind:'batch',need:'Flexible analytics on a cloud warehouse',
+  rows:['Extract','Load raw',{t:'Transform in SQL',tag:'after load'},'Data models','Dashboards'],
+  use:'Cloud warehouses, flexible analytics',watch:'Raw data lands first, so access control needs care.',
+  stack:['Fivetran','dbt','Snowflake','BigQuery'],layers:['ingest','store','compute','orch']},
+ {id:'mesh',name:'Data Mesh',kind:'arch',need:'Many teams that should own their own data',
+  rows:[['Sales','Product','Finance'],'Team-owned pipelines','Data products','Shared rules','Self-serve'],
+  use:'Big orgs where teams own their data',watch:'Works only with strong shared standards.',
+  stack:['dbt','DataHub','OpenLineage'],layers:['compute','orch','gov','obs']},
+ {id:'lakehouse',name:'Lakehouse',kind:'arch',need:'Raw storage, BI and ML in one place',
+  rows:['Raw data','Bronze: as-is','Silver: cleaned','Gold: business-ready','BI + ML'],
+  use:'Raw storage, BI and ML in one place',watch:'Layers need clear ownership to stay tidy.',
+  stack:['Iceberg','Delta Lake','Spark','Trino'],layers:['store','compute','gov','serve']},
+ {id:'slh',name:'Streaming Lakehouse',kind:'arch',fresh:true,need:'Fresh data in an open format with no lock-in',
+  rows:['Event log','Stream processor',{t:'Open table',tag:'Iceberg'},['Trino','Spark','Warehouse'],'BI + ML'],
+  use:'Fresh data in open formats that many engines can query',watch:'Small files pile up, so plan compaction. The catalog choice matters.',
+  stack:['Kafka','Flink','Iceberg','Trino'],layers:['stream','compute','store','serve','gov']},
+ {id:'rtai',name:'Real-time AI',kind:'stream',fresh:true,need:'Run AI models on live data',
+  rows:['Live events','Event stream','Features + model in stream','Prediction','Action or alert'],
+  use:'Scoring, personalization and anomaly response on live data',watch:'Design the latency budget and model versioning up front.',
+  stack:['Kafka','Flink','Model servers'],layers:['stream','compute','ai']},
+ {id:'catalog',name:'Governed Catalog',kind:'arch',fresh:true,need:'Find and trust data across many tools',
+  rows:[['Snowflake','Spark','Flink'],'Open catalog + metadata','Lineage + policies','Discovery','Trusted access'],
+  use:'One control plane for governance across many engines',watch:'Only as good as the metadata teams keep current.',
+  stack:['Polaris','Unity Catalog','DataHub','OpenLineage'],layers:['gov','obs','store']},
+ {id:'rag',name:'RAG',kind:'arch',wide:true,need:'A chatbot that answers from our documents',
+  rows:['Documents','Chunks','Embeddings','Vector search','AI answer'],
+  use:'AI chatbots, document Q&A',watch:'Answer quality depends on how well the chunks are cut.',
+  stack:['pgvector','Qdrant','OpenSearch'],layers:['ingest','ai','gov']},
+ {id:'agent',name:'Agent-assisted Pipeline',kind:'arch',wide:true,fresh:true,need:'Ship pipelines faster with AI help, safely',
+  rows:['Business request','Agent drafts pipeline','Tests + lineage checks','Human review','Orchestrated deploy'],
+  use:'Faster pipeline delivery with an engineer supervising',watch:'Review and tests are the safety net. Validate what the agent writes.',
+  stack:['Airflow','Dagster','OpenLineage','Great Expectations'],layers:['orch','obs','gov','ai']},
+ {id:'mrep',name:'Managed Replication',kind:'stream',wide:true,fresh:true,only:'aws',need:'Replicate our database into the lake with no pipeline to run',
+  rows:['Aurora PostgreSQL','Managed replication',{t:'Iceberg tables',tag:'S3 Tables'},['Athena','Redshift','Spark'],'BI + AI'],
+  use:'Operational data in the lake within minutes, with no ingestion code to maintain',watch:'In preview as of December 2026, so confirm support before relying on it.',
+  stack:['Aurora PostgreSQL','S3 Tables','Athena'],layers:['ingest','store','serve']},
+ {id:'fedlh',name:'Federated Lakehouse',kind:'arch',wide:true,fresh:true,only:'gcp',need:'Query data across engines and clouds without copying it',
+  rows:[['Spark','Flink','Trino'],{t:'Iceberg REST catalog',tag:'one catalog'},'Shared Iceberg tables','Unified access control','BigQuery + AI'],
+  use:'One copy of data queried from many engines, even across clouds',watch:'Most federation features are in preview, so verify before depending on them.',
+  stack:['Iceberg REST catalog','BigQuery','Spark'],layers:['store','compute','gov','serve']},
+ {id:'self',name:'How this board stays current',kind:'batch',wide:true,meta:true,need:'',
+  rows:['Daily schedule','Pull release feeds','Filter + dedupe','Write updates.json','Board reloads'],
+  use:'Keeping a learning board current without manual effort',watch:'Feeds change or break, so the board shows when its data is stale.',
+  stack:['GitHub Actions','Python','GitHub Pages'],layers:[]}
+];
+let lens='generic';
+const AWS_P={
+ batch:['S3','Glue','EMR','Redshift','MWAA'],
+ streaming:['Kinesis','MSK','Managed Flink','OpenSearch'],
+ lambda:['MSK','EMR','Managed Flink','Athena'],
+ kappa:['MSK','Managed Flink','DynamoDB'],
+ cdc:['DMS','MSK Connect','Kinesis'],
+ etl:['Glue ETL','EMR','Step Functions','Redshift'],
+ elt:['AppFlow','Redshift','dbt','Athena'],
+ mesh:['Lake Formation','Glue Data Catalog','Athena'],
+ lakehouse:['S3 + Iceberg','Glue Data Catalog','Athena','EMR','Redshift'],
+ slh:['MSK','Managed Flink','S3 Tables','Athena'],
+ rtai:['Kinesis','Managed Flink','SageMaker','Bedrock'],
+ catalog:['Glue Data Catalog','Lake Formation','AWS Context','S3 Tables'],
+ rag:['Bedrock Knowledge Bases','OpenSearch','Aurora pgvector','S3'],
+ agent:['Bedrock AgentCore','AWS Context','MWAA','Step Functions'],
+ mrep:['Aurora PostgreSQL','S3 Tables','Athena','Redshift']
+};
+const AWS_L={
+ ingest:['DMS','AppFlow','MSK Connect','Glue'],
+ stream:['Kinesis Data Streams','MSK','Data Firehose'],
+ store:['S3','S3 Tables','Iceberg','Redshift','Aurora'],
+ compute:['Glue','EMR','Managed Flink'],
+ serve:['Athena','Redshift','OpenSearch'],
+ orch:['MWAA','Step Functions','EventBridge'],
+ gov:['Lake Formation','Glue Data Catalog','IAM','Data Grants (in development)'],
+ obs:['Glue Data Quality','CloudWatch','OpenLineage'],
+ ai:['Bedrock','Bedrock AgentCore','SageMaker','AWS Context','OpenSearch']
+};
+const GCP_P={
+ batch:['Cloud Storage','Dataproc','BigQuery','Cloud Composer'],
+ streaming:['Pub/Sub','Dataflow','BigQuery'],
+ lambda:['Pub/Sub','Dataproc','Dataflow','BigQuery'],
+ kappa:['Managed Kafka','Dataflow','Bigtable'],
+ cdc:['Datastream','Managed Kafka','BigQuery'],
+ etl:['Dataflow','Dataproc','Cloud Composer','BigQuery'],
+ elt:['BigQuery','Dataform','Fivetran'],
+ mesh:['Knowledge Catalog','BigQuery','IAM'],
+ lakehouse:['Cloud Storage','BigQuery managed Iceberg','Dataproc','Knowledge Catalog'],
+ slh:['Managed Kafka','Dataflow','BigQuery Iceberg tables'],
+ rtai:['Pub/Sub AI inference','Dataflow','Vertex AI'],
+ catalog:['Knowledge Catalog','Iceberg REST catalog','BigQuery'],
+ rag:['Vertex AI','BigQuery vector search','AlloyDB','Spanner'],
+ agent:['Data Engineering Agent','Managed MCP','Cloud Composer','ADK'],
+ fedlh:['Iceberg REST catalog','BigQuery','Spark','Cross-Cloud Interconnect']
+};
+const GCP_L={
+ ingest:['Datastream','Pub/Sub','Managed Kafka','Dataflow'],
+ stream:['Pub/Sub','Managed Service for Apache Kafka'],
+ store:['Cloud Storage','BigQuery','BigQuery managed Iceberg','Bigtable','Spanner'],
+ compute:['Dataflow','Dataproc','BigQuery continuous queries','Spark'],
+ serve:['BigQuery','Bigtable','Looker'],
+ orch:['Cloud Composer','Workflows','Cloud Scheduler'],
+ gov:['Knowledge Catalog','IAM','Iceberg REST catalog','Lakehouse Governance (preview)'],
+ obs:['Cloud Monitoring','Knowledge Catalog lineage','OpenLineage'],
+ ai:['Vertex AI','Gemini','BigQuery AI functions','Managed MCP']
+};
+const T={aws:{P:AWS_P,L:AWS_L},gcp:{P:GCP_P,L:GCP_L}};
+const stackOf=p=>(T[lens]&&T[lens].P[p.id])||p.stack;
+const toolsOf=l=>(T[lens]&&T[lens].L[l.id])||l.tools;
+const vis=()=>P.filter(p=>!p.meta&&(!p.only||p.only===lens));
+const KIND={batch:'Batch',stream:'Stream',arch:'Architecture'};
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const node=x=>{const t=typeof x==='string'?x:x.t,g=typeof x==='string'?'':x.tag;return `<div class="node">${t}${g?`<span class="tag">${g}</span>`:''}</div>`};
+const rowHtml=r=>Array.isArray(r)?`<div class="row par">${r.map(node).join('')}</div>`:`<div class="row">${node(r)}</div>`;
+const toolHtml=a=>`<span class="tools">${a.map(t=>`<span class="tool">${t}</span>`).join('')}</span>`;
+
+const cardHtml=p=>`
+<article class="card idle${p.wide?' wide':''}" data-id="${p.id}" data-kind="${p.kind}" ${p.meta?'':'tabindex="0" role="button" aria-pressed="false"'} aria-label="${p.name} pipeline">
+  <div class="head"><h3>${p.name}${p.fresh?'<span class="new">new</span>':''}</h3><span class="kind"><i class="pulse"></i>${KIND[p.kind]}</span></div>
+  <div class="flow">${p.rows.map(rowHtml).join('<i class="conn"></i>')}</div>
+  <div class="foot"><div><b>Use it for</b>${p.use}</div><div class="watch"><b>Watch out</b>${p.watch}</div><div class="stk"><b>Typical stack</b>${toolHtml(stackOf(p))}</div></div>
+</article>`;
+$('#grid').innerHTML=P.filter(p=>!p.meta).map(cardHtml).join('');
+$('#selfhost').innerHTML=cardHtml(P.find(p=>p.meta));
+
+function renderStack(){
+  const v=vis();
+  $('#stack').innerHTML=L.map(l=>{
+    const n=v.filter(p=>p.layers.includes(l.id)).length;
+    return `<button class="layer" data-id="${l.id}" aria-pressed="false"><span class="lname">${l.name}</span>${toolHtml(toolsOf(l))}<span class="uses">${n} of ${v.length} patterns</span></button>`}).join('');
+}
+renderStack();
+
+const cards=P.map(p=>{const el=document.querySelector(`[data-id="${p.id}"].card`);
+  return {p,el,rows:[...el.querySelectorAll('.row')],conns:[...el.querySelectorAll('.conn')],s:-1,next:0}});
+
+let paused=reduce, speed=1, sel=null, layerSel=null, filter='all';
+function paint(c){
+  const n=c.rows.length; let lit=new Set();
+  if(c.s>=0&&c.s<n)lit.add(c.s);
+  if(c.p.kind==='stream'){[c.s-2].forEach(i=>{if(i>=0&&i<n)lit.add(i)})}
+  c.rows.forEach((r,i)=>{r.classList.toggle('on',lit.has(i));r.classList.toggle('done',c.p.kind!=='stream'&&c.s>=0&&i<c.s)});
+  c.conns.forEach((k,i)=>k.classList.toggle('hot',lit.has(i)));
+  c.el.classList.toggle('idle',c.s<0||paused);
+}
+function step(c){
+  const n=c.rows.length,k=c.p.kind;
+  c.s++;
+  if(k==='stream'){ if(c.s>=n+2)c.s=0; return 480;}
+  if(k==='batch'){ if(c.s>=n)c.s=-3; return c.s<0?650:1050;}
+  if(c.s>=n+1)c.s=0; return 850;
+}
+function tick(now){
+  if(!paused)cards.forEach(c=>{if(now>=c.next){const d=step(c);c.next=now+d/speed;paint(c)}});
+  requestAnimationFrame(tick);
+}
+cards.forEach((c,i)=>{c.next=performance.now()+i*160});
+if(paused)cards.forEach(c=>{c.s=2;paint(c)});
+requestAnimationFrame(tick);
+
+function setPaused(v){paused=v;$('#play').textContent=v?'Play':'Pause';$('#play').setAttribute('aria-pressed',String(v));cards.forEach(paint)}
+$('#play').onclick=()=>setPaused(!paused);
+setPaused(paused);
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+
+const match=p=>p.meta||((!p.only||p.only===lens)&&(filter==='all'||(filter==='fresh'?!!p.fresh:p.kind===filter)));
+const byId=id=>P.find(p=>p.id===id);
+const smooth=(el,block)=>el.scrollIntoView({block,behavior:reduce?'auto':'smooth'});
+function apply(){
+  const sp=sel&&byId(sel);
+  cards.forEach(c=>{
+    c.el.hidden=!match(c.p);
+    c.el.classList.toggle('sel',sel===c.p.id);
+    c.el.classList.toggle('dim',!c.p.meta&&(sel?sel!==c.p.id:(layerSel?!c.p.layers.includes(layerSel):false)));
+    if(!c.p.meta)c.el.setAttribute('aria-pressed',String(sel===c.p.id));
+  });
+  document.querySelectorAll('#needs .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===sel)));
+  document.querySelectorAll('.layer').forEach(b=>{
+    const id=b.dataset.id,used=sp&&sp.layers.includes(id);
+    b.classList.toggle('used',!!used);
+    b.classList.toggle('dim',!!sp&&!used);
+    b.setAttribute('aria-pressed',String(layerSel===id));
+  });
+}
+function select(id,scroll){
+  sel=sel===id?null:id; layerSel=null;
+  if(sel&&!match(byId(sel))){filter='all';syncFilters()}
+  apply();
+  if(sel&&scroll)smooth(document.querySelector(`[data-id="${sel}"].card`),'center');
+}
+function selectLayer(id){
+  layerSel=layerSel===id?null:id; sel=null;
+  if(layerSel&&filter!=='all'){filter='all';syncFilters()}
+  apply();
+  if(layerSel)smooth($('#grid'),'start');
+}
+function renderNeeds(){
+  $('#needs').innerHTML=vis().map(p=>`<button class="chip" style="--c:var(--c-${p.kind})" data-id="${p.id}" aria-pressed="false"><i class="dot"></i>${p.need}</button>`).join('');
+}
+renderNeeds();
+$('#needs').onclick=e=>{const b=e.target.closest('.chip');if(b)select(b.dataset.id,true)};
+$('#stack').onclick=e=>{const b=e.target.closest('.layer');if(b)selectLayer(b.dataset.id)};
+cards.filter(c=>!c.p.meta).forEach(c=>{
+  c.el.onclick=()=>select(c.p.id,false);
+  c.el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(c.p.id,false)}};
+});
+function syncFilters(){document.querySelectorAll('#filters .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===filter)))}
+function renderFilters(){
+  const F=[['all',`All ${vis().length}`],['batch','Batch'],['stream','Stream'],['arch','Architecture'],['fresh','New in the 2026 stack']];
+  $('#filters').innerHTML=F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${KIND[k]?`<i class="dot" style="--c:var(--c-${k})"></i>`:''}${l}</button>`).join('');
+}
+renderFilters();
+$('#filters').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;syncFilters();
+  if(sel&&!match(byId(sel)))sel=null;apply()};
+function setLens(v){
+  lens=v;
+  document.querySelectorAll('[data-lens]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lens===v)));
+  cards.forEach(c=>{c.el.querySelector('.stk .tools').outerHTML=toolHtml(stackOf(c.p))});
+  if(sel&&!match(byId(sel)))sel=null;
+  $('#awsnews').hidden=v!=='aws';
+  $('#gcpnews').hidden=v!=='gcp';
+  renderStack();renderNeeds();renderFilters();apply();
+}
+document.querySelectorAll('[data-lens]').forEach(b=>b.onclick=()=>setLens(b.dataset.lens));
+['#awsnews','#gcpnews'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('.plink');if(b)select(b.dataset.id,true)}));
+apply();
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
+const ST={ok:['Live','ga'],seed:['Seed',''],stale:['Stale',''],failed:['Unavailable','bad'],pending:['Pending','bad']};
+async function loadRadar(){
+  const stamp=$('#stamp'),box=$('#radarGrid');
+  try{
+    const r=await fetch('updates.json',{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    const days=Math.floor((Date.now()-new Date(d.generated))/864e5);
+    const old=isNaN(days)||days>2;
+    stamp.textContent='Last refreshed '+(fmt(d.generated)||'at an unknown time')+(old?'. This data may be stale.':'.');
+    stamp.classList.toggle('old',old);
+    box.innerHTML=d.groups.map(g=>{
+      const [lab,cls]=ST[g.status]||['',''];
+      const li=i=>`<li><a href="${/^https?:\/\//.test(i.url)?esc(i.url):'#'}" target="_blank" rel="noopener">${esc(i.title)}</a>${i.date&&fmt(i.date)?`<time>${fmt(i.date)}</time>`:''}</li>`;
+      const list=g.items&&g.items.length?`<ul class="rl">${g.items.map(li).join('')}</ul>`:'<p>Nothing yet. The next update job run fills this in.</p>';
+      return `<div class="item"><span class="st ${cls}">${lab}</span><h3>${esc(g.name)}</h3>${list}</div>`}).join('');
+  }catch(e){
+    stamp.textContent='No data file loaded. Publish updates.json next to the page and run the update job.';
+    stamp.classList.add('old');box.innerHTML='';
+  }
+}
+loadRadar();
+</script>
