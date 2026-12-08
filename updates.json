@@ -1,40 +1,320 @@
 {
-  "generated": "2026-12-07T02:10:16Z",
+  "generated": "2026-12-08T00:11:54Z",
   "groups": [
     {
       "id": "aws",
-      "name": "AWS (seed from re:Invent 2026 coverage)",
-      "status": "seed",
+      "name": "AWS What's New (data and AI)",
+      "status": "ok",
       "items": [
-        {"title": "Aurora PostgreSQL integration with S3 Tables (preview)", "url": "https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced", "date": null},
-        {"title": "S3 Tables PutRows API", "url": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/", "date": null},
-        {"title": "Athena powered by DuckDB (public preview)", "url": "https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced", "date": null},
-        {"title": "AWS Context (GA)", "url": "https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced", "date": null}
+        {
+          "title": "Introducing the new Amazon Bedrock console",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "Announcing database branching for Amazon Aurora PostgreSQL (Preview)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+          "date": "2026-12-02"
+        },
+        {
+          "title": "Announcing database cluster groups for Amazon Aurora MySQL (Preview)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-database-cluster-groups-amazon-aurora-mysql-preview/",
+          "date": "2026-12-02"
+        },
+        {
+          "title": "Announcing data groups to simplify multi-tenancy in Amazon Aurora (Preview)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/",
+          "date": "2026-12-02"
+        }
       ]
     },
     {
       "id": "bigquery",
-      "name": "BigQuery (seed from Next '26 coverage)",
-      "status": "seed",
+      "name": "BigQuery release notes",
+      "status": "ok",
       "items": [
-        {"title": "Cross-engine Iceberg support in BigQuery", "url": "https://www.infoq.com/news/2026/05/google-cross-engine-iceberg/", "date": null},
-        {"title": "Knowledge Catalog and Data Engineering Agent", "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-in-the-agentic-data-cloud", "date": null}
+        {
+          "title": "Security A Path Traversal vulnerability in Git branch handling was discovered and fixed in BigQuery Studio, Colab Enterprise, and Dataform.…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_07_2026",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "Feature The BigQuery Migration Service interactive SQL translator provides query optimization suggestions in the Google Cloud console to he…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_03_2026",
+          "date": "2026-12-03"
+        },
+        {
+          "title": "Feature You can view the data products that a Delta Sharing connection catalog has published to SAP Business Data Cloud (BDC), and unpublis…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_02_2026",
+          "date": "2026-12-02"
+        },
+        {
+          "title": "Feature You can now use Google Drive objects with ObjectRef values and the OBJ.LIST , OBJ.MAKE_REF , and OBJ.FETCH_METADATA functions to di…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
+          "date": "2026-12-01"
+        },
+        {
+          "title": "Feature You can use cross-cloud connections to query data in AWS, Azure, and Salesforce Data 360 from all BigQuery regions with more featur…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
+          "date": "2026-11-25"
+        },
+        {
+          "title": "Feature The following table-valued functions are now generally available (GA) in the query editor and as part of conversational analytics t…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_24_2026",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "id": "dataflow",
+      "name": "Dataflow release notes",
+      "status": "ok",
+      "items": [
+        {
+          "title": "Security As of November 20, 2026, Dataflow has released a service-side security update and patched OpenJDK in Apache Beam 2.78.0 worker ima…",
+          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#November_20_2026",
+          "date": "2026-11-20"
+        },
+        {
+          "title": "Feature Dataflow Auto VM Selection now supports cross-generation worker pools for batch jobs ( Preview ). When you enable the enable_cross_…",
+          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#November_19_2026",
+          "date": "2026-11-19"
+        },
+        {
+          "title": "Feature Dataflow now has a remote MCP server (Preview) that is also integrated into Data Agent Kit . The remote MCP server has the followin…",
+          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#November_18_2026",
+          "date": "2026-11-18"
+        },
+        {
+          "title": "Feature Dataflow supports Apache Beam SDK version 2.78.0 for Java, Python, and Go ( SDK version support status ). This version offers new f…",
+          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#November_17_2026",
+          "date": "2026-11-17"
+        },
+        {
+          "title": "Feature Dataflow supports Apache Beam SDK version 2.77.0 for Java, Python, and Go ( SDK version support status ). This version offers new f…",
+          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#October_30_2026",
+          "date": "2026-10-30"
+        },
+        {
+          "title": "Feature Dataflow has added the following features to tune horizontal autoscaling for Streaming Engine jobs: Latency tiers: You can configur…",
+          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#October_29_2026",
+          "date": "2026-10-29"
+        }
       ]
     },
     {
       "id": "pubsub",
-      "name": "Pub/Sub (seed from Next '26 coverage)",
-      "status": "seed",
+      "name": "Pub/Sub release notes",
+      "status": "ok",
       "items": [
-        {"title": "Pub/Sub AI Inference SMT (GA)", "url": "https://cloud.google.com/blog/products/data-analytics/streaming-ai-news-from-next26", "date": null}
+        {
+          "title": "Feature You can use Gemini Enterprise to generate code for user-defined function (UDF) single-message transforms (SMTs). For more informati…",
+          "url": "https://docs.cloud.google.com/pubsub/docs/release-notes#October_01_2026",
+          "date": "2026-10-01"
+        },
+        {
+          "title": "Feature The Pub/Sub remote MCP server is generally available (GA).",
+          "url": "https://docs.cloud.google.com/pubsub/docs/release-notes#April_17_2026",
+          "date": "2026-04-17"
+        },
+        {
+          "title": "Feature You can stream messages from Pub/Sub directly to a Bigtable table using Bigtable subscriptions . This feature lets you write stream…",
+          "url": "https://docs.cloud.google.com/pubsub/docs/release-notes#April_16_2026",
+          "date": "2026-04-16"
+        },
+        {
+          "title": "Feature Pub/Sub now offers the AI Inference Single Method Transform (SMT). This SMT lets you get inferences on Pub/Sub messages from Vertex…",
+          "url": "https://docs.cloud.google.com/pubsub/docs/release-notes#April_06_2026",
+          "date": "2026-04-06"
+        },
+        {
+          "title": "Feature You can now use the Pub/Sub remote MCP server to manage Pub/Sub resources. You can create, list, get, update, and delete Pub/Sub to…",
+          "url": "https://docs.cloud.google.com/pubsub/docs/release-notes#March_13_2026",
+          "date": "2026-03-13"
+        },
+        {
+          "title": "Feature Pub/Sub is now available in the Bangkok region ( asia-southeast3 ). For more information, see Cloud locations .",
+          "url": "https://docs.cloud.google.com/pubsub/docs/release-notes#January_20_2026",
+          "date": "2026-01-20"
+        }
       ]
     },
-    {"id": "dataflow", "name": "Dataflow release notes", "status": "pending", "items": []},
-    {"id": "iceberg", "name": "Apache Iceberg releases", "status": "pending", "items": []},
-    {"id": "flink", "name": "Apache Flink releases", "status": "pending", "items": []},
-    {"id": "kafka", "name": "Apache Kafka tags", "status": "pending", "items": []},
-    {"id": "airflow", "name": "Apache Airflow releases", "status": "pending", "items": []},
-    {"id": "spark", "name": "Apache Spark releases", "status": "pending", "items": []},
-    {"id": "dbt", "name": "dbt Core releases", "status": "pending", "items": []}
+    {
+      "id": "iceberg",
+      "name": "Apache Iceberg releases",
+      "status": "ok",
+      "items": [
+        {
+          "title": "apache-iceberg-1.12.0",
+          "url": "https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0",
+          "date": "2026-09-30"
+        },
+        {
+          "title": "apache-iceberg-1.11.0",
+          "url": "https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.11.0",
+          "date": "2026-05-20"
+        },
+        {
+          "title": "apache-iceberg-1.10.2",
+          "url": "https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.10.2",
+          "date": "2026-05-18"
+        }
+      ]
+    },
+    {
+      "id": "flink",
+      "name": "Apache Flink releases",
+      "status": "ok",
+      "items": [
+        {
+          "title": "release-2.3.1",
+          "url": "https://github.com/apache/flink/releases/tag/release-2.3.1",
+          "date": "2026-12-01"
+        },
+        {
+          "title": "release-1.20.6",
+          "url": "https://github.com/apache/flink/releases/tag/release-1.20.6",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka tags",
+      "status": "ok",
+      "items": [
+        {
+          "title": "4.3.2",
+          "url": "https://github.com/apache/kafka/releases/tag/4.3.2",
+          "date": "2026-10-20"
+        },
+        {
+          "title": "4.4.0",
+          "url": "https://github.com/apache/kafka/releases/tag/4.4.0",
+          "date": "2026-10-13"
+        },
+        {
+          "title": "4.2.2",
+          "url": "https://github.com/apache/kafka/releases/tag/4.2.2",
+          "date": "2026-09-28"
+        }
+      ]
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow releases",
+      "status": "ok",
+      "items": [
+        {
+          "title": "constraints-3.4.1rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/constraints-3.4.1rc1",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "3.4.1rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/3.4.1rc1",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "task-sdk/1.4.1rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/task-sdk%2F1.4.1rc1",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "providers-trino/7.0.1rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-trino%2F7.0.1rc1",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "providers-standard/1.22.1rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-standard%2F1.22.1rc1",
+          "date": "2026-12-05"
+        },
+        {
+          "title": "providers-snowflake/6.22.0rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-snowflake%2F6.22.0rc1",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "spark",
+      "name": "Apache Spark releases",
+      "status": "ok",
+      "items": [
+        {
+          "title": "v3.5.10",
+          "url": "https://github.com/apache/spark/releases/tag/v3.5.10",
+          "date": "2026-11-13"
+        },
+        {
+          "title": "v4.3.0",
+          "url": "https://github.com/apache/spark/releases/tag/v4.3.0",
+          "date": "2026-10-27"
+        },
+        {
+          "title": "v4.2.1",
+          "url": "https://github.com/apache/spark/releases/tag/v4.2.1",
+          "date": "2026-10-21"
+        },
+        {
+          "title": "v4.1.4",
+          "url": "https://github.com/apache/spark/releases/tag/v4.1.4",
+          "date": "2026-10-21"
+        },
+        {
+          "title": "v4.0.5",
+          "url": "https://github.com/apache/spark/releases/tag/v4.0.5",
+          "date": "2026-10-21"
+        }
+      ]
+    },
+    {
+      "id": "dbt",
+      "name": "dbt Core releases",
+      "status": "ok",
+      "items": [
+        {
+          "title": "v2.0.15",
+          "url": "https://github.com/dbt-labs/dbt/releases/tag/v2.0.15",
+          "date": "2026-12-03"
+        },
+        {
+          "title": "v2.0.15-test-pypi",
+          "url": "https://github.com/dbt-labs/dbt/releases/tag/v2.0.15-test-pypi",
+          "date": "2026-12-03"
+        },
+        {
+          "title": "dbt v1.12.8",
+          "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.12.8",
+          "date": "2026-12-02"
+        },
+        {
+          "title": "dbt v1.12.7",
+          "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.12.7",
+          "date": "2026-11-12"
+        },
+        {
+          "title": "v2.0.0-dev.44-test-pypi",
+          "url": "https://github.com/dbt-labs/dbt/releases/tag/v2.0.0-dev.44-test-pypi",
+          "date": "2026-11-11"
+        },
+        {
+          "title": "dbt v1.11.17",
+          "url": "https://github.com/dbt-labs/dbt/releases/tag/v1.11.17",
+          "date": "2026-11-06"
+        }
+      ]
+    }
   ]
 }
