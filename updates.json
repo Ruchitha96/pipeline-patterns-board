@@ -1,11 +1,26 @@
 {
-  "generated": "2026-12-08T00:11:54Z",
+  "generated": "2026-12-08T22:10:48Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "Amazon Aurora now supports PostgreSQL 19.0 in the Amazon RDS Database Preview Environment",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-19-rds-database-preview/",
+          "date": "2026-12-08"
+        },
+        {
+          "title": "Amazon S3 Tables now support CloudWatch metrics for table replication",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-cloudwatch-metrics/",
+          "date": "2026-12-08"
+        },
+        {
+          "title": "Amazon MSK Express brokers now support Apache Kafka DeleteRecords API",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/msk-express-deleterecords-api/",
+          "date": "2026-12-07"
+        },
         {
           "title": "Introducing the new Amazon Bedrock console",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/",
@@ -17,31 +32,16 @@
           "date": "2026-12-07"
         },
         {
-          "title": "GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
-          "date": "2026-12-04"
-        },
-        {
-          "title": "Announcing database branching for Amazon Aurora PostgreSQL (Preview)",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
-          "date": "2026-12-02"
-        },
-        {
-          "title": "Announcing database cluster groups for Amazon Aurora MySQL (Preview)",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-database-cluster-groups-amazon-aurora-mysql-preview/",
-          "date": "2026-12-02"
-        },
-        {
-          "title": "Announcing data groups to simplify multi-tenancy in Amazon Aurora (Preview)",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/",
-          "date": "2026-12-02"
+          "title": "Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/",
+          "date": "2026-12-07"
         }
       ]
     },
     {
       "id": "bigquery",
       "name": "BigQuery release notes",
-      "status": "ok",
+      "status": "stale",
       "items": [
         {
           "title": "Security A Path Traversal vulnerability in Git branch handling was discovered and fixed in BigQuery Studio, Colab Enterprise, and Dataform.…",
@@ -73,13 +73,19 @@
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_24_2026",
           "date": "2026-11-24"
         }
-      ]
+      ],
+      "error": "TimeoutError: The read operation timed out"
     },
     {
       "id": "dataflow",
       "name": "Dataflow release notes",
       "status": "ok",
       "items": [
+        {
+          "title": "Feature Dataflow Auto VM Selection now lets you restrict worker VMs to specific Compute Engine machine families and set their priority orde…",
+          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#December_08_2026",
+          "date": "2026-12-08"
+        },
         {
           "title": "Security As of November 20, 2026, Dataflow has released a service-side security update and patched OpenJDK in Apache Beam 2.78.0 worker ima…",
           "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#November_20_2026",
@@ -104,18 +110,13 @@
           "title": "Feature Dataflow supports Apache Beam SDK version 2.77.0 for Java, Python, and Go ( SDK version support status ). This version offers new f…",
           "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#October_30_2026",
           "date": "2026-10-30"
-        },
-        {
-          "title": "Feature Dataflow has added the following features to tune horizontal autoscaling for Streaming Engine jobs: Latency tiers: You can configur…",
-          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#October_29_2026",
-          "date": "2026-10-29"
         }
       ]
     },
     {
       "id": "pubsub",
       "name": "Pub/Sub release notes",
-      "status": "ok",
+      "status": "stale",
       "items": [
         {
           "title": "Feature You can use Gemini Enterprise to generate code for user-defined function (UDF) single-message transforms (SMTs). For more informati…",
@@ -147,7 +148,8 @@
           "url": "https://docs.cloud.google.com/pubsub/docs/release-notes#January_20_2026",
           "date": "2026-01-20"
         }
-      ]
+      ],
+      "error": "TimeoutError: The read operation timed out"
     },
     {
       "id": "iceberg",
@@ -216,34 +218,34 @@
       "status": "ok",
       "items": [
         {
-          "title": "constraints-3.4.1rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/constraints-3.4.1rc1",
-          "date": "2026-12-07"
+          "title": "3.4.1rc2",
+          "url": "https://github.com/apache/airflow/releases/tag/3.4.1rc2",
+          "date": "2026-12-08"
         },
         {
-          "title": "3.4.1rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/3.4.1rc1",
-          "date": "2026-12-05"
+          "title": "task-sdk/1.4.1rc2",
+          "url": "https://github.com/apache/airflow/releases/tag/task-sdk%2F1.4.1rc2",
+          "date": "2026-12-08"
         },
         {
-          "title": "task-sdk/1.4.1rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/task-sdk%2F1.4.1rc1",
-          "date": "2026-12-05"
+          "title": "providers-trino/7.0.1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-trino%2F7.0.1",
+          "date": "2026-12-08"
         },
         {
-          "title": "providers-trino/7.0.1rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-trino%2F7.0.1rc1",
-          "date": "2026-12-05"
+          "title": "providers-standard/1.22.1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-standard%2F1.22.1",
+          "date": "2026-12-08"
         },
         {
-          "title": "providers-standard/1.22.1rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-standard%2F1.22.1rc1",
-          "date": "2026-12-05"
+          "title": "providers-snowflake/6.22.0",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-snowflake%2F6.22.0",
+          "date": "2026-12-08"
         },
         {
-          "title": "providers-snowflake/6.22.0rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-snowflake%2F6.22.0rc1",
-          "date": "2026-12-05"
+          "title": "providers-openlineage/2.21.2",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-openlineage%2F2.21.2",
+          "date": "2026-12-08"
         }
       ]
     },
