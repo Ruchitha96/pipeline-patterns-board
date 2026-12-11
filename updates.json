@@ -1,11 +1,21 @@
 {
-  "generated": "2026-12-10T01:12:24Z",
+  "generated": "2026-12-11T03:59:51Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
+          "date": "2026-12-10"
+        },
+        {
+          "title": "Amazon Aurora DSQL now supports point-in-time recovery",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-point-in-time-recovery/",
+          "date": "2026-12-10"
+        },
         {
           "title": "Amazon Redshift simplifies federated permissions setup across multiple warehouses",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-federated-permissions-multi-warehouse",
@@ -25,16 +35,6 @@
           "title": "Amazon Aurora now supports PostgreSQL 19.0 in the Amazon RDS Database Preview Environment",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-19-rds-database-preview/",
           "date": "2026-12-08"
-        },
-        {
-          "title": "Amazon S3 Tables now support CloudWatch metrics for table replication",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-cloudwatch-metrics/",
-          "date": "2026-12-08"
-        },
-        {
-          "title": "Amazon MSK Express brokers now support Apache Kafka DeleteRecords API",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/msk-express-deleterecords-api/",
-          "date": "2026-12-07"
         }
       ]
     },
@@ -43,6 +43,11 @@
       "name": "BigQuery release notes",
       "status": "ok",
       "items": [
+        {
+          "title": "Feature Apache Iceberg V3 tables managed by the Lakehouse runtime catalog support the built-in GEOGRAPHY data type ( Preview ). You can cre…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_10_2026",
+          "date": "2026-12-10"
+        },
         {
           "title": "Feature You can now use stream-to-table joins in continuous queries to analyze data from live event streams against slowly changing dimensi…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026",
@@ -67,11 +72,6 @@
           "title": "Feature You can now use Google Drive objects with ObjectRef values and the OBJ.LIST , OBJ.MAKE_REF , and OBJ.FETCH_METADATA functions to di…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
           "date": "2026-12-01"
-        },
-        {
-          "title": "Feature You can use cross-cloud connections to query data in AWS, Azure, and Salesforce Data 360 from all BigQuery regions with more featur…",
-          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
-          "date": "2026-11-25"
         }
       ]
     },
