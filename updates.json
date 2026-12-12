@@ -1,11 +1,21 @@
 {
-  "generated": "2026-12-11T03:59:51Z",
+  "generated": "2026-12-12T03:52:45Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "Amazon Aurora DSQL now supports AWS CloudFormation for CDC streams",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-cloudformation-cdc-streams/",
+          "date": "2026-12-11"
+        },
         {
           "title": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
@@ -24,16 +34,6 @@
         {
           "title": "Amazon S3 Tables now support up to 100,000 tables per table bucket",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-100k-per-bucket/",
-          "date": "2026-12-08"
-        },
-        {
-          "title": "Amazon Aurora DSQL previews always-online upgrade to MVR 2026.1",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-major-version-upgrades-preview/",
-          "date": "2026-12-08"
-        },
-        {
-          "title": "Amazon Aurora now supports PostgreSQL 19.0 in the Amazon RDS Database Preview Environment",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-19-rds-database-preview/",
           "date": "2026-12-08"
         }
       ]
@@ -221,6 +221,26 @@
       "status": "ok",
       "items": [
         {
+          "title": "3.4.1",
+          "url": "https://github.com/apache/airflow/releases/tag/3.4.1",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "task-sdk/1.4.1",
+          "url": "https://github.com/apache/airflow/releases/tag/task-sdk%2F1.4.1",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "constraints-latest",
+          "url": "https://github.com/apache/airflow/releases/tag/constraints-latest",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "constraints-3.4.1",
+          "url": "https://github.com/apache/airflow/releases/tag/constraints-3.4.1",
+          "date": "2026-12-11"
+        },
+        {
           "title": "constraints-3.4.1rc2",
           "url": "https://github.com/apache/airflow/releases/tag/constraints-3.4.1rc2",
           "date": "2026-12-09"
@@ -228,26 +248,6 @@
         {
           "title": "3.4.1rc2",
           "url": "https://github.com/apache/airflow/releases/tag/3.4.1rc2",
-          "date": "2026-12-08"
-        },
-        {
-          "title": "task-sdk/1.4.1rc2",
-          "url": "https://github.com/apache/airflow/releases/tag/task-sdk%2F1.4.1rc2",
-          "date": "2026-12-08"
-        },
-        {
-          "title": "providers-trino/7.0.1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-trino%2F7.0.1",
-          "date": "2026-12-08"
-        },
-        {
-          "title": "providers-standard/1.22.1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-standard%2F1.22.1",
-          "date": "2026-12-08"
-        },
-        {
-          "title": "providers-snowflake/6.22.0",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-snowflake%2F6.22.0",
           "date": "2026-12-08"
         }
       ]
