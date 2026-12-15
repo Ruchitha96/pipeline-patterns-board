@@ -1,11 +1,26 @@
 {
-  "generated": "2026-12-14T02:16:16Z",
+  "generated": "2026-12-15T08:08:40Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "Amazon MSK Express brokers, including data delivery to streaming tables for Apache Iceberg, are now available in the AWS European Sovereign Cloud (Germany) region",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-express-streaming-tables-for-apache-iceberg-additional-regions",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "Amazon Bedrock adds Claude Sonnet 5.5 and Claude Haiku 5.5 in-region support in the UK (London)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "Amazon Aurora DSQL now supports multi-Region clusters in three additional regions",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-expands-to-three-regions/",
+          "date": "2026-12-14"
+        },
         {
           "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
@@ -20,21 +35,6 @@
           "title": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
           "date": "2026-12-10"
-        },
-        {
-          "title": "Amazon Aurora DSQL now supports point-in-time recovery",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-point-in-time-recovery/",
-          "date": "2026-12-10"
-        },
-        {
-          "title": "Amazon Redshift simplifies federated permissions setup across multiple warehouses",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-federated-permissions-multi-warehouse",
-          "date": "2026-12-09"
-        },
-        {
-          "title": "Amazon S3 Tables now support up to 100,000 tables per table bucket",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-100k-per-bucket/",
-          "date": "2026-12-08"
         }
       ]
     },
@@ -43,6 +43,11 @@
       "name": "BigQuery release notes",
       "status": "ok",
       "items": [
+        {
+          "title": "Feature The BigQuery Pipelines & Connections page is generally available ( GA ). This unified page permanently replaces the separate Data t…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_14_2026",
+          "date": "2026-12-14"
+        },
         {
           "title": "Feature Apache Iceberg V3 tables managed by the Lakehouse runtime catalog support the built-in GEOGRAPHY data type ( Preview ). You can cre…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_10_2026",
@@ -67,11 +72,6 @@
           "title": "Feature You can view the data products that a Delta Sharing connection catalog has published to SAP Business Data Cloud (BDC), and unpublis…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_02_2026",
           "date": "2026-12-02"
-        },
-        {
-          "title": "Feature You can now use Google Drive objects with ObjectRef values and the OBJ.LIST , OBJ.MAKE_REF , and OBJ.FETCH_METADATA functions to di…",
-          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026",
-          "date": "2026-12-01"
         }
       ]
     },
@@ -221,9 +221,14 @@
       "status": "ok",
       "items": [
         {
-          "title": "3.4.1",
+          "title": "python-client/3.4.1rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/python-client%2F3.4.1rc1",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "Apache Airflow 3.4.1",
           "url": "https://github.com/apache/airflow/releases/tag/3.4.1",
-          "date": "2026-12-11"
+          "date": "2026-12-14"
         },
         {
           "title": "task-sdk/1.4.1",
@@ -244,11 +249,6 @@
           "title": "constraints-3.4.1rc2",
           "url": "https://github.com/apache/airflow/releases/tag/constraints-3.4.1rc2",
           "date": "2026-12-09"
-        },
-        {
-          "title": "3.4.1rc2",
-          "url": "https://github.com/apache/airflow/releases/tag/3.4.1rc2",
-          "date": "2026-12-08"
         }
       ]
     },
