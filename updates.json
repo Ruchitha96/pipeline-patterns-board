@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T04:54:32Z",
+  "generated": "2026-12-16T20:06:27Z",
   "groups": [
     {
       "id": "aws",
@@ -44,6 +44,11 @@
       "status": "ok",
       "items": [
         {
+          "title": "Feature You can now use the single query syntax when you call the VECTOR_SEARCH function to improve query performance when you search for a…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_16_2026",
+          "date": "2026-12-16"
+        },
+        {
           "title": "Change In BigQuery Studio , the Classic Explorer tab has been restored in place of the Data tab in the left pane, and the Add data button h…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_15_2026",
           "date": "2026-12-15"
@@ -67,11 +72,6 @@
           "title": "Security A Path Traversal vulnerability in Git branch handling was discovered and fixed in BigQuery Studio, Colab Enterprise, and Dataform.…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_07_2026",
           "date": "2026-12-07"
-        },
-        {
-          "title": "Feature The BigQuery Migration Service interactive SQL translator provides query optimization suggestions in the Google Cloud console to he…",
-          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_03_2026",
-          "date": "2026-12-03"
         }
       ]
     },
@@ -80,6 +80,11 @@
       "name": "Dataflow release notes",
       "status": "ok",
       "items": [
+        {
+          "title": "Change Dataflow selects zones and machine types flexibly when it creates a launcher VM for a Flex Template job. This change helps reduce re…",
+          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#December_15_2026",
+          "date": "2026-12-15"
+        },
         {
           "title": "Feature Dataflow Auto VM Selection now lets you restrict worker VMs to specific Compute Engine machine families and set their priority orde…",
           "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#December_08_2026",
@@ -104,11 +109,6 @@
           "title": "Feature Dataflow supports Apache Beam SDK version 2.78.0 for Java, Python, and Go ( SDK version support status ). This version offers new f…",
           "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#November_17_2026",
           "date": "2026-11-17"
-        },
-        {
-          "title": "Feature Dataflow supports Apache Beam SDK version 2.77.0 for Java, Python, and Go ( SDK version support status ). This version offers new f…",
-          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#October_30_2026",
-          "date": "2026-10-30"
         }
       ]
     },
