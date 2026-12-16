@@ -1,11 +1,26 @@
 {
-  "generated": "2026-12-15T08:08:40Z",
+  "generated": "2026-12-16T04:54:32Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "AWS Cost Categories now supports Amazon Bedrock product attributes",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "Amazon OpenSearch Service multi-region failover expands to the AWS GovCloud (US) Regions",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/opensearch-multi-region-failover-us/",
+          "date": "2026-12-15"
+        },
         {
           "title": "Amazon MSK Express brokers, including data delivery to streaming tables for Apache Iceberg, are now available in the AWS European Sovereign Cloud (Germany) region",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-express-streaming-tables-for-apache-iceberg-additional-regions",
@@ -17,24 +32,9 @@
           "date": "2026-12-14"
         },
         {
-          "title": "Amazon Aurora DSQL now supports multi-Region clusters in three additional regions",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-expands-to-three-regions/",
+          "title": "Amazon Aurora DSQL now supports multi-Region clusters in two additional regions",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-expands-to-two-regions/",
           "date": "2026-12-14"
-        },
-        {
-          "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
-          "date": "2026-12-11"
-        },
-        {
-          "title": "Amazon Aurora DSQL now supports AWS CloudFormation for CDC streams",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-cloudformation-cdc-streams/",
-          "date": "2026-12-11"
-        },
-        {
-          "title": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
-          "date": "2026-12-10"
         }
       ]
     },
@@ -43,6 +43,11 @@
       "name": "BigQuery release notes",
       "status": "ok",
       "items": [
+        {
+          "title": "Change In BigQuery Studio , the Classic Explorer tab has been restored in place of the Data tab in the left pane, and the Add data button h…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_15_2026",
+          "date": "2026-12-15"
+        },
         {
           "title": "Feature The BigQuery Pipelines & Connections page is generally available ( GA ). This unified page permanently replaces the separate Data t…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_14_2026",
@@ -67,11 +72,6 @@
           "title": "Feature The BigQuery Migration Service interactive SQL translator provides query optimization suggestions in the Google Cloud console to he…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_03_2026",
           "date": "2026-12-03"
-        },
-        {
-          "title": "Feature You can view the data products that a Delta Sharing connection catalog has published to SAP Business Data Cloud (BDC), and unpublis…",
-          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_02_2026",
-          "date": "2026-12-02"
         }
       ]
     },
