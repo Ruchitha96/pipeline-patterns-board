@@ -1,11 +1,16 @@
 {
-  "generated": "2026-12-16T20:06:27Z",
+  "generated": "2026-12-17T17:00:02Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "Amazon Aurora DSQL now supports savepoints",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/",
+          "date": "2026-12-16"
+        },
         {
           "title": "AWS Cost Categories now supports Amazon Bedrock product attributes",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
@@ -30,11 +35,6 @@
           "title": "Amazon Bedrock adds Claude Sonnet 5.5 and Claude Haiku 5.5 in-region support in the UK (London)",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/",
           "date": "2026-12-14"
-        },
-        {
-          "title": "Amazon Aurora DSQL now supports multi-Region clusters in two additional regions",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-expands-to-two-regions/",
-          "date": "2026-12-14"
         }
       ]
     },
@@ -44,7 +44,7 @@
       "status": "ok",
       "items": [
         {
-          "title": "Feature You can now use the single query syntax when you call the VECTOR_SEARCH function to improve query performance when you search for a…",
+          "title": "Feature You can use the recommendation hub in the conversational analytics agent editor to review and apply system-generated recommendation…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_16_2026",
           "date": "2026-12-16"
         },
@@ -221,6 +221,11 @@
       "status": "ok",
       "items": [
         {
+          "title": "python-client/3.4.1",
+          "url": "https://github.com/apache/airflow/releases/tag/python-client%2F3.4.1",
+          "date": "2026-12-17"
+        },
+        {
           "title": "python-client/3.4.1rc1",
           "url": "https://github.com/apache/airflow/releases/tag/python-client%2F3.4.1rc1",
           "date": "2026-12-14"
@@ -244,11 +249,6 @@
           "title": "constraints-3.4.1",
           "url": "https://github.com/apache/airflow/releases/tag/constraints-3.4.1",
           "date": "2026-12-11"
-        },
-        {
-          "title": "constraints-3.4.1rc2",
-          "url": "https://github.com/apache/airflow/releases/tag/constraints-3.4.1rc2",
-          "date": "2026-12-09"
         }
       ]
     },
