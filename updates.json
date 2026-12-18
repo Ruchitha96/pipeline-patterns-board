@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T17:00:02Z",
+  "generated": "2026-12-18T16:33:34Z",
   "groups": [
     {
       "id": "aws",
@@ -7,34 +7,34 @@
       "status": "ok",
       "items": [
         {
+          "title": "Apache Iceberg materialized views now build entire data lake pipelines in SQL and run queries up to 9x faster",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "Amazon MWAA Provisioned environments now available in AWS GovCloud (US)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-mwaa-provisioned-aws-govcloud/",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "Announcing database cluster groups for Amazon Aurora PostgreSQL (Preview)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/database-cluster-groups-aurora-postgresql-preview",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "Amazon SageMaker AI Flexible Training Plans now support cross-account sharing with AWS RAM",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "Amazon SageMaker Flexible Training Plans now support training and inference on same capacity",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-fungibility/",
+          "date": "2026-12-17"
+        },
+        {
           "title": "Amazon Aurora DSQL now supports savepoints",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/",
           "date": "2026-12-16"
-        },
-        {
-          "title": "AWS Cost Categories now supports Amazon Bedrock product attributes",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
-          "date": "2026-12-15"
-        },
-        {
-          "title": "Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/",
-          "date": "2026-12-15"
-        },
-        {
-          "title": "Amazon OpenSearch Service multi-region failover expands to the AWS GovCloud (US) Regions",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/opensearch-multi-region-failover-us/",
-          "date": "2026-12-15"
-        },
-        {
-          "title": "Amazon MSK Express brokers, including data delivery to streaming tables for Apache Iceberg, are now available in the AWS European Sovereign Cloud (Germany) region",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-msk-express-streaming-tables-for-apache-iceberg-additional-regions",
-          "date": "2026-12-14"
-        },
-        {
-          "title": "Amazon Bedrock adds Claude Sonnet 5.5 and Claude Haiku 5.5 in-region support in the UK (London)",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/",
-          "date": "2026-12-14"
         }
       ]
     },
@@ -43,6 +43,16 @@
       "name": "BigQuery release notes",
       "status": "ok",
       "items": [
+        {
+          "title": "Announcement Data lineage reporting in Knowledge Catalog for BigQuery pipelines, announced on November 12, 2026 , is disabled by default. T…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_18_2026",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "Feature Conversational analytics now supports the AI.TRANSLATE function to translate text strings between languages. This function is gener…",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_17_2026",
+          "date": "2026-12-17"
+        },
         {
           "title": "Feature You can use the recommendation hub in the conversational analytics agent editor to review and apply system-generated recommendation…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_16_2026",
@@ -62,16 +72,6 @@
           "title": "Feature Apache Iceberg V3 tables managed by the Lakehouse runtime catalog support the built-in GEOGRAPHY data type ( Preview ). You can cre…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_10_2026",
           "date": "2026-12-10"
-        },
-        {
-          "title": "Feature You can now use stream-to-table joins in continuous queries to analyze data from live event streams against slowly changing dimensi…",
-          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_09_2026",
-          "date": "2026-12-09"
-        },
-        {
-          "title": "Security A Path Traversal vulnerability in Git branch handling was discovered and fixed in BigQuery Studio, Colab Enterprise, and Dataform.…",
-          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_07_2026",
-          "date": "2026-12-07"
         }
       ]
     },
