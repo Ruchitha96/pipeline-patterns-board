@@ -1,11 +1,31 @@
 {
-  "generated": "2026-12-18T16:33:34Z",
+  "generated": "2026-12-19T15:39:05Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "Amazon Aurora DSQL now supports PostgreSQL triggers",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "SageMaker AI Inference Recommendations adds numeric performance targets",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/",
+          "date": "2026-12-18"
+        },
         {
           "title": "Apache Iceberg materialized views now build entire data lake pipelines in SQL and run queries up to 9x faster",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/",
@@ -15,26 +35,6 @@
           "title": "Amazon MWAA Provisioned environments now available in AWS GovCloud (US)",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-mwaa-provisioned-aws-govcloud/",
           "date": "2026-12-17"
-        },
-        {
-          "title": "Announcing database cluster groups for Amazon Aurora PostgreSQL (Preview)",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/database-cluster-groups-aurora-postgresql-preview",
-          "date": "2026-12-17"
-        },
-        {
-          "title": "Amazon SageMaker AI Flexible Training Plans now support cross-account sharing with AWS RAM",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/",
-          "date": "2026-12-17"
-        },
-        {
-          "title": "Amazon SageMaker Flexible Training Plans now support training and inference on same capacity",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-fungibility/",
-          "date": "2026-12-17"
-        },
-        {
-          "title": "Amazon Aurora DSQL now supports savepoints",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/",
-          "date": "2026-12-16"
         }
       ]
     },
@@ -44,7 +44,7 @@
       "status": "ok",
       "items": [
         {
-          "title": "Announcement Data lineage reporting in Knowledge Catalog for BigQuery pipelines, announced on November 12, 2026 , is disabled by default. T…",
+          "title": "Feature BigQuery generative AI functions now support the gemini-helium model. This model is generally available . Announcement Data lineage…",
           "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_18_2026",
           "date": "2026-12-18"
         },
@@ -221,6 +221,11 @@
       "status": "ok",
       "items": [
         {
+          "title": "providers/2026-12-18",
+          "url": "https://github.com/apache/airflow/releases/tag/providers%2F2026-12-18",
+          "date": "2026-12-19"
+        },
+        {
           "title": "python-client/3.4.1",
           "url": "https://github.com/apache/airflow/releases/tag/python-client%2F3.4.1",
           "date": "2026-12-17"
@@ -243,11 +248,6 @@
         {
           "title": "constraints-latest",
           "url": "https://github.com/apache/airflow/releases/tag/constraints-latest",
-          "date": "2026-12-11"
-        },
-        {
-          "title": "constraints-3.4.1",
-          "url": "https://github.com/apache/airflow/releases/tag/constraints-3.4.1",
           "date": "2026-12-11"
         }
       ]
