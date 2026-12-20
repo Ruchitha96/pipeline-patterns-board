@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T15:39:05Z",
+  "generated": "2026-12-20T15:54:24Z",
   "groups": [
     {
       "id": "aws",
@@ -176,6 +176,11 @@
       "name": "Apache Flink releases",
       "status": "ok",
       "items": [
+        {
+          "title": "release-2.4.0",
+          "url": "https://github.com/apache/flink/releases/tag/release-2.4.0",
+          "date": "2026-12-20"
+        },
         {
           "title": "release-2.2.2",
           "url": "https://github.com/apache/flink/releases/tag/release-2.2.2",
