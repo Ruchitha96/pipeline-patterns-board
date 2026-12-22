@@ -1,11 +1,21 @@
 {
-  "generated": "2026-12-21T19:59:46Z",
+  "generated": "2026-12-22T17:47:32Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/",
+          "date": "2026-12-21"
+        },
+        {
+          "title": "Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/",
+          "date": "2026-12-21"
+        },
         {
           "title": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/",
@@ -25,16 +35,6 @@
           "title": "SageMaker AI Inference Recommendations adds numeric performance targets",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/",
           "date": "2026-12-18"
-        },
-        {
-          "title": "Apache Iceberg materialized views now build entire data lake pipelines in SQL and run queries up to 9x faster",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/",
-          "date": "2026-12-17"
-        },
-        {
-          "title": "Amazon MWAA Provisioned environments now available in AWS GovCloud (US)",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-mwaa-provisioned-aws-govcloud/",
-          "date": "2026-12-17"
         }
       ]
     },
