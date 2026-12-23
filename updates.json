@@ -1,11 +1,16 @@
 {
-  "generated": "2026-12-22T17:47:32Z",
+  "generated": "2026-12-23T17:40:24Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables in 9 additional AWS Regions",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/",
+          "date": "2026-12-22"
+        },
         {
           "title": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/",
@@ -29,11 +34,6 @@
         {
           "title": "Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/",
-          "date": "2026-12-18"
-        },
-        {
-          "title": "SageMaker AI Inference Recommendations adds numeric performance targets",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/",
           "date": "2026-12-18"
         }
       ]
