@@ -1,11 +1,21 @@
 {
-  "generated": "2026-12-23T17:40:24Z",
+  "generated": "2026-12-24T17:29:29Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "Amazon Aurora now supports PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-18-7-17-12-16-16-15-20-14-25/",
+          "date": "2026-12-23"
+        },
+        {
+          "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/",
+          "date": "2026-12-23"
+        },
         {
           "title": "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables in 9 additional AWS Regions",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/",
@@ -24,16 +34,6 @@
         {
           "title": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/",
-          "date": "2026-12-18"
-        },
-        {
-          "title": "Amazon Aurora DSQL now supports PostgreSQL triggers",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/",
-          "date": "2026-12-18"
-        },
-        {
-          "title": "Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/",
           "date": "2026-12-18"
         }
       ]
@@ -212,11 +212,6 @@
           "title": "4.4.0",
           "url": "https://github.com/apache/kafka/releases/tag/4.4.0",
           "date": "2026-10-13"
-        },
-        {
-          "title": "4.2.2",
-          "url": "https://github.com/apache/kafka/releases/tag/4.2.2",
-          "date": "2026-09-28"
         }
       ]
     },
@@ -226,34 +221,34 @@
       "status": "ok",
       "items": [
         {
-          "title": "providers-ydb/2.6.2rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-ydb%2F2.6.2rc1",
-          "date": "2026-12-20"
+          "title": "providers-ydb/2.6.2",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-ydb%2F2.6.2",
+          "date": "2026-12-24"
         },
         {
-          "title": "providers-teradata/3.7.3rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-teradata%2F3.7.3rc1",
-          "date": "2026-12-20"
+          "title": "providers-teradata/3.7.3",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-teradata%2F3.7.3",
+          "date": "2026-12-24"
         },
         {
-          "title": "providers-tableau/5.7.2rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-tableau%2F5.7.2rc1",
-          "date": "2026-12-20"
+          "title": "providers-tableau/5.7.2",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-tableau%2F5.7.2",
+          "date": "2026-12-24"
         },
         {
-          "title": "providers-standard/1.23.0rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-standard%2F1.23.0rc1",
-          "date": "2026-12-20"
+          "title": "providers-standard/1.23.0",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-standard%2F1.23.0",
+          "date": "2026-12-24"
         },
         {
-          "title": "providers-snowflake/6.22.1rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-snowflake%2F6.22.1rc1",
-          "date": "2026-12-20"
+          "title": "providers-snowflake/6.22.1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-snowflake%2F6.22.1",
+          "date": "2026-12-24"
         },
         {
-          "title": "providers-smtp/3.2.3rc1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-smtp%2F3.2.3rc1",
-          "date": "2026-12-20"
+          "title": "providers-smtp/3.2.3",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-smtp%2F3.2.3",
+          "date": "2026-12-24"
         }
       ]
     },
@@ -280,11 +275,6 @@
         {
           "title": "v4.1.4",
           "url": "https://github.com/apache/spark/releases/tag/v4.1.4",
-          "date": "2026-10-21"
-        },
-        {
-          "title": "v4.0.5",
-          "url": "https://github.com/apache/spark/releases/tag/v4.0.5",
           "date": "2026-10-21"
         }
       ]
