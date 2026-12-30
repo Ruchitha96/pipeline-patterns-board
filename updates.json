@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T18:25:52Z",
+  "generated": "2026-12-30T23:10:46Z",
   "groups": [
     {
       "id": "aws",
@@ -81,6 +81,11 @@
       "status": "ok",
       "items": [
         {
+          "title": "Feature Dataflow supports Apache Beam SDK version 2.79.0 for Java, Python, and Go ( SDK version support status ). Highlights for this versi…",
+          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#December_23_2026",
+          "date": "2026-12-23"
+        },
+        {
           "title": "Change Dataflow selects zones and machine types flexibly when it creates a launcher VM for a Flex Template job. This change helps reduce re…",
           "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#December_15_2026",
           "date": "2026-12-15"
@@ -104,11 +109,6 @@
           "title": "Feature Dataflow now has a remote MCP server (Preview) that is also integrated into Data Agent Kit . The remote MCP server has the followin…",
           "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#November_18_2026",
           "date": "2026-11-18"
-        },
-        {
-          "title": "Feature Dataflow supports Apache Beam SDK version 2.78.0 for Java, Python, and Go ( SDK version support status ). This version offers new f…",
-          "url": "https://docs.cloud.google.com/dataflow/docs/release-notes#November_17_2026",
-          "date": "2026-11-17"
         }
       ]
     },
@@ -221,6 +221,11 @@
       "status": "ok",
       "items": [
         {
+          "title": "providers/2026-12-29",
+          "url": "https://github.com/apache/airflow/releases/tag/providers%2F2026-12-29",
+          "date": "2026-12-30"
+        },
+        {
           "title": "providers-ydb/2.6.2",
           "url": "https://github.com/apache/airflow/releases/tag/providers-ydb%2F2.6.2",
           "date": "2026-12-24"
@@ -243,11 +248,6 @@
         {
           "title": "providers-snowflake/6.22.1",
           "url": "https://github.com/apache/airflow/releases/tag/providers-snowflake%2F6.22.1",
-          "date": "2026-12-24"
-        },
-        {
-          "title": "providers-smtp/3.2.3",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-smtp%2F3.2.3",
           "date": "2026-12-24"
         }
       ]
