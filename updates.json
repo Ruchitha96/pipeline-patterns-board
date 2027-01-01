@@ -1,11 +1,16 @@
 {
-  "generated": "2026-12-31T18:19:58Z",
+  "generated": "2027-01-01T18:39:56Z",
   "groups": [
     {
       "id": "aws",
       "name": "AWS What's New (data and AI)",
       "status": "ok",
       "items": [
+        {
+          "title": "Kimi K3.2 Flash now available on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+          "date": "2026-12-30"
+        },
         {
           "title": "Amazon Aurora now supports PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-18-7-17-12-16-16-15-20-14-25/",
@@ -30,11 +35,6 @@
           "title": "Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/",
           "date": "2026-12-21"
-        },
-        {
-          "title": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/",
-          "date": "2026-12-18"
         }
       ]
     },
@@ -221,34 +221,34 @@
       "status": "ok",
       "items": [
         {
-          "title": "providers/2026-12-29",
-          "url": "https://github.com/apache/airflow/releases/tag/providers%2F2026-12-29",
-          "date": "2026-12-30"
+          "title": "providers-trino/7.1.0rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-trino%2F7.1.0rc1",
+          "date": "2027-01-01"
         },
         {
-          "title": "providers-ydb/2.6.2",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-ydb%2F2.6.2",
-          "date": "2026-12-24"
+          "title": "providers-tableau/5.7.3rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-tableau%2F5.7.3rc1",
+          "date": "2027-01-01"
         },
         {
-          "title": "providers-teradata/3.7.3",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-teradata%2F3.7.3",
-          "date": "2026-12-24"
+          "title": "providers-snowflake/6.22.2rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-snowflake%2F6.22.2rc1",
+          "date": "2027-01-01"
         },
         {
-          "title": "providers-tableau/5.7.2",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-tableau%2F5.7.2",
-          "date": "2026-12-24"
+          "title": "providers-smtp/3.2.4rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-smtp%2F3.2.4rc1",
+          "date": "2027-01-01"
         },
         {
-          "title": "providers-standard/1.23.0",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-standard%2F1.23.0",
-          "date": "2026-12-24"
+          "title": "providers-sftp/7.0.1rc2",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-sftp%2F7.0.1rc2",
+          "date": "2027-01-01"
         },
         {
-          "title": "providers-snowflake/6.22.1",
-          "url": "https://github.com/apache/airflow/releases/tag/providers-snowflake%2F6.22.1",
-          "date": "2026-12-24"
+          "title": "providers-salesforce/5.15.2rc1",
+          "url": "https://github.com/apache/airflow/releases/tag/providers-salesforce%2F5.15.2rc1",
+          "date": "2027-01-01"
         }
       ]
     },
